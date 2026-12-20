@@ -26,13 +26,6 @@ export type HomeProject = {
 export function getHomeProjects(): HomeProject[] {
   return [
     {
-      nombre: m.home_project_0_nombre(),
-      desc: m.home_project_0_desc(),
-      tags: [m.home_project_0_tag_0(), m.home_project_0_tag_1()],
-      url: 'https://tallermartinez.net',
-      source: 'https://github.com/Vontus/tallermartinez.dev',
-    },
-    {
       nombre: m.home_project_1_nombre(),
       desc: m.home_project_1_desc(),
       tags: [m.home_project_1_tag_0(), m.home_project_1_tag_1(), m.home_project_1_tag_2()],
