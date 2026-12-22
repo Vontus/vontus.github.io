@@ -1,0 +1,11 @@
+---
+import PrivacyEs from '../../../components/PrivacyEs.astro';
+import PrivacyEn from '../../../components/PrivacyEn.astro';
+import { setLocaleFromParams } from '../../../i18n/routing';
+
+export { getStaticPaths } from '../../../i18n/routing';
+
+const locale = setLocaleFromParams(Astro.params.locale);
+---
+
+{locale === 'en' ? <PrivacyEn /> : <PrivacyEs />}

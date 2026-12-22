@@ -1,12 +1,7 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { setLocale } from '../../paraglide/runtime.js';
+import Base from '../layouts/Base.astro';
 
-// Página sin versión en inglés: no pasa por el routing [[locale]] de
-// Paraglide, pero fijamos el locale explícitamente para que Base.astro
-// (lang, hreflang, textos del layout) renderice en español siempre,
-// independientemente del último locale fijado durante el build estático.
-setLocale('es');
+// Mantener sincronizada con PrivacyEn.astro.
 ---
 
 <Base
@@ -17,7 +12,7 @@ setLocale('es');
     <div class="container prose">
       <p class="eyebrow">Moone</p>
       <h1>Política de privacidad</h1>
-      <p class="updated">Última actualización: 13 de octubre de 2026</p>
+      <p class="updated">Última actualización: 23 de diciembre de 2026</p>
 
       <p class="lead">
         Moone es una aplicación de gestión de finanzas personales para Android
@@ -27,8 +22,8 @@ setLocale('es');
       <h2>Moone no recopila, transmite ni comparte ningún dato personal</h2>
       <ul>
         <li>
-          Todos los datos que introduces (movimientos, cuentas, categorías,
-          presupuestos) se almacenan en el dispositivo, en una base de datos
+          Todos los datos que introduces (movimientos, cuentas, categorías)
+          se almacenan en el dispositivo, en una base de datos
           local.
         </li>
         <li>
@@ -60,12 +55,20 @@ setLocale('es');
         <li>
           De esas notificaciones guarda el texto en el dispositivo, para
           proponerte el movimiento (importe, comercio, fecha) y para recordar
-          cómo sueles llamar a cada comercio. Ese texto nunca sale del móvil.
+          cómo sueles llamar a cada comercio. Moone no
+          envía ese texto a ningún sitio.
+        </li>
+        <li>
+          Los avisos leídos se conservan hasta que los borras tú, desde
+          Ajustes › Detección de notificaciones › Borrar historial de avisos.
+          Los pendientes y los de los últimos 7 días se conservan siempre,
+          para no proponerte dos veces el mismo movimiento.
         </li>
         <li>
           También pide permiso para mostrar sus propias notificaciones (las
-          propuestas de "¿Registrar gasto…?"). Sin él, las propuestas siguen
-          disponibles dentro de la app.
+          propuestas de "¿Registrar gasto…?" y los avisos de movimientos
+          recurrentes). Sin él, las propuestas siguen disponibles dentro de
+          la app.
         </li>
         <li>
           Puedes retirar el acceso a notificaciones en cualquier momento desde

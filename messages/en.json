@@ -66,5 +66,5 @@
   "moone_how_body_1": "Native Android, in Kotlin and Jetpack Compose. Closed source for now — if I ever publish it, I'll say so here.",
   "moone_how_body_2_pre": "All data lives on the device: no server of my own, no analytics, no accounts. More detail in the ",
   "moone_how_body_2_link_label": "privacy policy",
-  "moone_how_body_2_suffix": " (currently only in Spanish)."
+  "moone_how_body_2_suffix": "."
 }
