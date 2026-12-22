@@ -4,10 +4,20 @@
 // place: structural shape (order, urls, which image goes where) lives here
 // in code, text comes from `m.*()`, and the views just map over the result.
 import { m } from '../paraglide/messages.js';
-import homeScreen from '../assets/moone/home.jpg';
-import movimientoScreen from '../assets/moone/movimiento.jpg';
-import calculadoraScreen from '../assets/moone/calculadora.jpg';
-import cuentasScreen from '../assets/moone/cuentas.jpg';
+import { getLocale } from '../paraglide/runtime.js';
+import esHome from '../assets/moone/es-inicio.jpg';
+import esPace from '../assets/moone/es-dia.jpg';
+import esDetected from '../assets/moone/es-avisos.jpg';
+import esSplit from '../assets/moone/es-reparto.jpg';
+import enHome from '../assets/moone/en-inicio.jpg';
+import enPace from '../assets/moone/en-dia.jpg';
+import enDetected from '../assets/moone/en-avisos.jpg';
+import enSplit from '../assets/moone/en-reparto.jpg';
+
+const mooneScreens = {
+  es: [esHome, esPace, esDetected, esSplit],
+  en: [enHome, enPace, enDetected, enSplit],
+};
 
 export type HomeProject = {
   nombre: string;
@@ -56,16 +66,16 @@ export function getHomeProjects(): HomeProject[] {
 }
 
 /**
- * Moone screenshot gallery. Which image goes in which slot is structural
- * (same in both locales); alt/caption come from messages
- * moone_screen_{i}_alt / _caption.
+ * Moone screenshot gallery: same slots in both locales, each with its own
+ * screenshots; alt/caption come from messages moone_screen_{i}_alt / _caption.
  */
 export function getMooneScreens() {
+  const [home, pace, detected, split] = mooneScreens[getLocale()];
   return [
-    { src: homeScreen, alt: m.moone_screen_0_alt(), caption: m.moone_screen_0_caption() },
-    { src: movimientoScreen, alt: m.moone_screen_1_alt(), caption: m.moone_screen_1_caption() },
-    { src: calculadoraScreen, alt: m.moone_screen_2_alt(), caption: m.moone_screen_2_caption() },
-    { src: cuentasScreen, alt: m.moone_screen_3_alt(), caption: m.moone_screen_3_caption() },
+    { src: home, alt: m.moone_screen_0_alt(), caption: m.moone_screen_0_caption() },
+    { src: pace, alt: m.moone_screen_1_alt(), caption: m.moone_screen_1_caption() },
+    { src: detected, alt: m.moone_screen_2_alt(), caption: m.moone_screen_2_caption() },
+    { src: split, alt: m.moone_screen_3_alt(), caption: m.moone_screen_3_caption() },
   ];
 }
 
